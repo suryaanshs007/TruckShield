@@ -1,0 +1,36 @@
+server:
+  port: ${SERVER_PORT:8080}
+spring:
+  application:
+    name: truckshield-server
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:55432/truckshield}
+    username: ${DB_USER:truckshield}
+    password: ${DB_PASSWORD:truckshield-local-only}
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+truckshield:
+  mqtt:
+    url: ${MQTT_URL:tcp://127.0.0.1:1883}
+    client-id: truckshield-server
+  # data/nh48/route.json (OSM-derived safe zones) relative to the repo root
+  route-json: ${ROUTE_JSON:../data/nh48/route.json}
+  escalation-minutes: 15
+  jam-radius-m: 300
+  demo:
+    # enables POST /api/admin/reset for the local simulator (never enable on a shared deployment)
+    admin: ${TS_DEMO_ADMIN:true}
+  tomtom:
+    # server-side only; never sent to browsers. Leave empty for the offline seeded traffic mode.
+    api-key: ${TOMTOM_API_KEY:}
+    # OSM vertex on NH48 NB carriageway (chainage ~9.14 km, between Car B/Car A and TRUCK-01 stop at 10.8 km)
+    point: "13.16558,77.31517"
+    base-url: ${TOMTOM_BASE_URL:https://api.tomtom.com}

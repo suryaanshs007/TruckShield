@@ -1,0 +1,80 @@
+@import '@fontsource/saira-semi-condensed/500.css';
+@import '@fontsource/saira-semi-condensed/600.css';
+@import '@fontsource/saira-semi-condensed/700.css';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+:root {
+  --graphite-0: #111315;
+  --graphite-1: #17191c;
+  --graphite-2: #1e2124;
+  --graphite-3: #282c30;
+  --graphite-4: #363b40;
+  --ivory: #ece6d6;
+  --ivory-2: #c9c2b1;
+  --ivory-3: #8f897c;
+  --slate: #7d8c9a;
+  --slate-2: #5a6773;
+  --slate-3: #3d4750;
+  --amber: #d49a2e;
+  --amber-dim: #8a6726;
+  --vermilion: #d64a2c;
+  --vermilion-dim: #7d3324;
+  --ok: #8fa98a;
+  --f-display: 'Saira Semi Condensed', 'Arial Narrow', sans-serif;
+  --f-text: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body {
+  background: var(--graphite-1);
+  color: var(--ivory);
+  font-family: var(--f-text);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+.mono { font-family: var(--f-mono); font-feature-settings: 'zero' 1; }
+.disp { font-family: var(--f-display); letter-spacing: 0.01em; }
+.cap { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.09em; font-size: 11px; color: var(--ivory-3); }
+.amber { color: var(--amber); }
+.verm { color: var(--vermilion); }
+.slate { color: var(--slate); }
+.dim { color: var(--ivory-3); }
+
+/* source labels: never hidden, even in capture mode */
+.src {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.02em;
+  padding: 3px 7px; border: 1px solid var(--graphite-4); color: var(--ivory-2); background: rgba(17, 19, 21, 0.82);
+}
+.src i { width: 6px; height: 6px; border-radius: 50%; background: var(--slate); display: inline-block; }
+.src.live i { background: var(--ok); }
+.src.replay i { background: var(--amber); }
+.src.synthetic { border-style: dashed; }
+
+.btn {
+  border: 1px solid var(--graphite-4); background: var(--graphite-2); padding: 6px 10px; cursor: pointer;
+  font-family: var(--f-display); font-weight: 600; letter-spacing: 0.04em; font-size: 12px; text-transform: uppercase;
+}
+.btn:hover { border-color: var(--slate-2); }
+.btn.primary { background: var(--ivory); color: var(--graphite-1); border-color: var(--ivory); }
+.btn.on { border-color: var(--amber); color: var(--amber); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+
+.maplibregl-ctrl-attrib { background: rgba(17, 19, 21, 0.75) !important; color: var(--ivory-3) !important; font-family: var(--f-mono); font-size: 10px; }
+.maplibregl-ctrl-attrib a { color: var(--ivory-2) !important; }
+.maplibregl-ctrl-attrib-button { filter: invert(0.85); }
+
+/* global mute toggle: plain outlined button; muted state is unmistakable (vermilion, filled) */
+.mute-toggle { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px; border: 1px solid var(--graphite-4); background: rgba(17, 19, 21, 0.9); color: var(--ivory-2); font-family: var(--f-display); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.mute-toggle:hover { border-color: var(--ivory-3); color: var(--ivory); }
+.mute-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.mute-toggle.muted { background: var(--vermilion); border-color: var(--vermilion); color: #fff; }
+.mute-toggle.compact { height: 26px; padding: 0 9px; font-size: 11px; }

@@ -1,0 +1,8 @@
+# Wokwi project for VS Code (Wokwi extension 5.x) or wokwi-cli. Build first:
+#   scripts/wokwi.sh build   (or: cd firmware/esp32 && pio run -e wokwi-car-a)
+# Wokwi for VS Code bundles the Private IoT Gateway automatically, routing host.wokwi.internal:1883
+# to the local MQTT broker (127.0.0.1:1883). For browser Wokwi + external wokwigw, see docs/WOKWI.md.
+[wokwi]
+version = 1
+firmware = '../../firmware/esp32/.pio/build/wokwi-car-a/firmware.bin'
+elf = '../../firmware/esp32/.pio/build/wokwi-car-a/firmware.elf'

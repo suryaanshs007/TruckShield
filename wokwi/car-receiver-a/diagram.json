@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "TruckShield",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -150, "left": 160, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-rgb-led", "id": "rgb", "top": -110, "left": -160, "attrs": { "common": "cathode" } },
+    { "type": "wokwi-resistor", "id": "rR", "top": -20, "left": -200, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rG", "top": -20, "left": -170, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rB", "top": -20, "left": -140, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "buzz", "top": 170, "left": -200, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-slide-switch", "id": "net", "top": 120, "left": 230, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled:GND", "esp:GND.2", "black", [] ],
+    [ "oled:VCC", "esp:3V3", "red", [] ],
+    [ "oled:SDA", "esp:21", "green", [] ],
+    [ "oled:SCL", "esp:22", "gold", [] ],
+    [ "rgb:R", "rR:1", "red", [] ],
+    [ "rgb:G", "rG:1", "green", [] ],
+    [ "rgb:B", "rB:1", "blue", [] ],
+    [ "rR:2", "esp:25", "red", [] ],
+    [ "rG:2", "esp:33", "green", [] ],
+    [ "rB:2", "esp:32", "blue", [] ],
+    [ "rgb:COM", "esp:GND.1", "black", [] ],
+    [ "buzz:1", "esp:GND.1", "black", [] ],
+    [ "buzz:2", "esp:18", "orange", [] ],
+    [ "net:2", "esp:26", "cyan", [] ],
+    [ "net:1", "esp:3V3", "red", [] ],
+    [ "net:3", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

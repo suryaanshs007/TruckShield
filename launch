@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Launch all TruckShield services idempotently, open the Observer, and automatically open, START,
+# and connect all three live Wokwi ESP32 units in VS Code (NO local firmware by default).
+#   ./launch                           start/verify stack + 3 live Wokwi boards (TRUCK-01,CAR-A,CAR-B)
+#   ./launch --open | --no-open        force or skip opening the Observer dashboard in the browser
+#   ./launch --force-restart           re-trigger Wokwi: Start Simulator on all live boards
+#   ./launch --local                   explicit local-firmware test mode (native tsdevice; no Wokwi)
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+
+OPEN_MODE="once"
+LOCAL_MODE=0
+FORCE_RESTART=0
+
+for arg in "$@"; do
+  case "$arg" in
+    --open)          OPEN_MODE="always" ;;
+    --no-open)       OPEN_MODE="never" ;;
+    --local)         LOCAL_MODE=1 ;;
+    --force-restart) FORCE_RESTART=1 ;;
+    -h|--help)
+      cat <<'EOF'
+Usage: ./launch [--open | --no-open] [--force-restart] [--local]
+
+Default (live Wokwi mode):
+  Starts/verifies Docker Desktop/PostGIS, Spring Boot API (:8080), MQTT broker (:1883/:9001),
+  simulator/engine (:8790) with wokwi-bridge, and web UI (:5199); opens the Observer dashboard;
+  then opens, STARTS, and verifies all three live Wokwi ESP32 boards in VS Code
+  (TRUCK-01, CAR-A, CAR-B) via the Private IoT Gateway with zero local firmware processes.
+
+Options:
+  --open             Always open the Observer dashboard in the browser
+  --no-open          Do not open the browser automatically
+  --force-restart    Re-trigger Wokwi: Start Simulator in the board VS Code windows
+  --local            Explicit local-firmware test mode (native tsdevice; for regression tests)
+
+Environment:
+  TS_MODE=wokwi|local            Default: wokwi (live Wokwi boards)
+  TS_LIVE=TRUCK-01,CAR-A,CAR-B   Live Wokwi board list (default in wokwi mode: TRUCK-01,CAR-A,CAR-B)
+  TS_WOKWI_WAIT_S=90             Bounded wait in seconds for live Wokwi boards to connect
+  TS_NO_OPEN=1                   Do not open the browser automatically
+EOF
+      exit 0
+      ;;
+    *)
+      printf '[truckshield] ERROR: unknown option: %s (try ./launch --help)\n' "$arg" >&2
+      exit 2
+      ;;
+  esac
+done
+
+[ "${TS_NO_OPEN:-0}" = "1" ] && OPEN_MODE="never"
+
+if [ "$LOCAL_MODE" = "1" ]; then
+  export TS_MODE="local"
+  unset TS_LIVE || true
+fi
+
+if [ "$FORCE_RESTART" = "1" ]; then
+  export TS_WOKWI_FORCE_RESTART="1"
+fi
+
+export TS_OPEN_MODE="$OPEN_MODE"
+exec "$ROOT/scripts/start.sh"

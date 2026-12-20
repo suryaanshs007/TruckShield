@@ -1,0 +1,31 @@
+{
+  "name": "truckshield-wokwi-autostart",
+  "displayName": "TruckShield Wokwi Board Auto-Start Helper",
+  "description": "Narrowly scoped local helper for TruckShield Wokwi board folders only. Starts Wokwi only in the dedicated TruckShield board VS Code instance, after Workspace Trust.",
+  "version": "1.0.3",
+  "publisher": "truckshield-local",
+  "engines": {
+    "vscode": "^1.72.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:wokwi.toml"
+  ],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true,
+      "description": "Reports Workspace Trust status to TruckShield launcher and waits for explicit user trust before starting Wokwi Simulator."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "truckshield-wokwi.startBoard",
+        "title": "TruckShield: Start Wokwi Board"
+      }
+    ]
+  }
+}

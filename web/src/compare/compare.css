@@ -1,0 +1,21 @@
+.cmp { position: absolute; inset: 0; background: #0d0f11; }
+.cmp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cmp-top { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 10px; align-items: center; padding: 14px 20px; background: rgba(13, 15, 17, 0.86); border-bottom: 1px solid var(--graphite-3); }
+.cmp-h { font-size: 24px; font-weight: 600; margin-right: auto; }
+.cmp-side { position: absolute; top: 66px; bottom: 44px; width: 50%; pointer-events: none; }
+.cmp-side.s0 { left: 0; } .cmp-side.s1 { left: 50%; }
+.cmp-label { position: absolute; top: 18px; left: 24px; }
+.cmp-title { font-size: 34px; font-weight: 700; letter-spacing: 0.01em; }
+.cmp-read { position: absolute; top: 18px; right: 24px; display: grid; gap: 4px; font-size: 13px; text-align: right; }
+.cmp-read span { color: var(--ivory-3); margin-right: 10px; }
+.cmp-read b { font-weight: 500; font-size: 17px; color: var(--ivory); }
+.cmp-out { position: absolute; left: 50%; top: 42%; transform: translateX(-50%); font-family: var(--f-display); font-weight: 700; font-size: 34px; letter-spacing: 0.06em; padding: 8px 18px; background: rgba(13, 15, 17, 0.86); border: 1.5px solid currentColor; white-space: nowrap; }
+.cmp-out.verm { color: var(--vermilion); } .cmp-out.ok { color: var(--ok); }
+.cmp-tab { position: absolute; left: 24px; bottom: 18px; border-collapse: collapse; font-size: 12.5px; background: rgba(13, 15, 17, 0.84); }
+.cmp-side.s1 .cmp-tab { left: auto; right: 24px; }
+.cmp-tab td { padding: 4px 10px; border-bottom: 1px solid var(--graphite-3); }
+.cmp-tab td:first-child { color: var(--ivory-3); }
+.cmp-tab .verm { color: var(--vermilion); } .cmp-tab .ok { color: var(--ok); }
+.cmp-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 20px; font-size: 11px; color: var(--ivory-3); background: rgba(13, 15, 17, 0.9); border-top: 1px solid var(--graphite-3); }
+.cmp-ctl { position: absolute; left: 50%; transform: translateX(-50%); bottom: 52px; display: flex; gap: 8px; align-items: center; background: rgba(13, 15, 17, 0.9); padding: 8px 10px; border: 1px solid var(--graphite-3); }
+.cmp-ctl input { width: 260px; accent-color: #ece6d6; }

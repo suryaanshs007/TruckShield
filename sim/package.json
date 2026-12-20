@@ -1,0 +1,29 @@
+{
+  "name": "truckshield-sim",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "TruckShield broker, scenario engine, radio range simulator, firmware device host, recorder and Wokwi bridge",
+  "scripts": {
+    "broker": "tsx src/broker.ts",
+    "radio": "tsx src/radio-sim.ts",
+    "engine": "tsx src/scenario-engine.ts",
+    "devices": "tsx src/device-host.ts",
+    "recorder": "tsx src/recorder.ts",
+    "wokwi-bridge": "tsx src/wokwi-bridge.ts",
+    "all": "tsx src/run-all.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "aedes": "^2.1.0",
+    "mqtt": "^5.18.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

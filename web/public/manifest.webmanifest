@@ -1,0 +1,9 @@
+{
+  "name": "TruckShield phone (demo)",
+  "short_name": "TruckShield",
+  "start_url": "/phone.html",
+  "display": "standalone",
+  "background_color": "#17191c",
+  "theme_color": "#17191c",
+  "icons": [{ "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
