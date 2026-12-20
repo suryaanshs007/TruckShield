@@ -1,5 +1,7 @@
 # Parked-Truck Shield (TruckShield)
 
+![TruckShield tracking Car A on NH48 with the truck’s amber strobe active and the paired phone warning of a stopped truck 33 metres ahead](docs/truckshield-car-a.png)
+
 **IIT Madras CoERS Road Safety Hackathon 2027 — Theme 1 (Safer Speeds on Rural Roads and Highways)**
 
 > **The story in one sentence:** A stopped truck warns a car beyond direct radio range because another vehicle passes the message back, even when all three have lost mobile service.
