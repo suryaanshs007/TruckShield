@@ -1,4 +1,4 @@
-# Parked-Truck Shield (TruckShield)
+# TruckShield
 
 ![TruckShield tracking Car A on NH48 with the truck’s amber strobe active and the paired phone warning of a stopped truck 33 metres ahead](docs/truckshield-car-a.png)
 
